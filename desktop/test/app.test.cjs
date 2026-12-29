@@ -52,6 +52,7 @@ test('books open from the file manager, and everything is there after a restart'
   assert.equal(await app.page.evaluate(() => folio.metas.length), 2);
 
   // the page may not reach files it wasn't given, nor run scripts of a book's
+  assert.equal(await app.page.evaluate(() => document.getElementById('empty-desktop').hidden), true); // (it is that app)
   assert.equal(await app.page.evaluate(async () => (await fetch('/.open/none')).status), 404);
   assert.equal(await app.page.evaluate(async () => (await fetch('/..%2f..%2fpackage.json')).status), 404);
   assert.equal(await app.page.evaluate(() => {
@@ -61,6 +62,12 @@ test('books open from the file manager, and everything is there after a restart'
     return window.ranInline;
   }), undefined);
 
+  // no dictionary is packed with it: they are fetched when somebody wants one, and the app says so without falling over
+  assert.deepEqual(await app.page.evaluate(async () => {
+    const library = await import('/js/dict/library.js');
+    library.from('/none/');
+    return [(await fetch('/dict/lsj.pdf')).status, await library.index(), await library.mine()];
+  }), [404, [], []]);
   // the catalogue's lists are as they were made (Windows ends lines its own way), and what is found has a clean address
   const lists = await app.page.evaluate(async () => {
     const names = ['standard', 'gutenberg', 'idealism', 'perseus', 'greeklibrary', 'eulogikon'];
