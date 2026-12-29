@@ -1695,13 +1695,13 @@ class App {
       if (this.magnifier.enabled && this.reader.isOpen) return this.toggleMagnifier();
     }
     if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f')) {
-      if (this.metas.length) this.ui.openSearch();
+      if (this.metas.length || this.lexicon.alone) this.ui.openSearch();
       e.preventDefault();
       return;
     }
     if (this.ui.panelMode) return; // (what lies behind an open panel isn't meant)
     const plain = !e.ctrlKey && !e.metaKey;
-    if (plain && this.lexicon.on && this.lexicon.key(e)) return e.preventDefault();
+    if ((plain || this.lexicon.alone) && this.lexicon.on && this.lexicon.key(e)) return e.preventDefault();
     if (plain && (e.key === 'l' || (e.key === 'c' && this.reader.isOpen))) {
       this.ui.toggleLightPop();
       e.preventDefault();

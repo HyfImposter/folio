@@ -134,7 +134,7 @@ svg {
 }
 body[data-mode='shelf'] .r,
 body[data-mode='reading'] .s,
-body[data-consult] :is(#now-btn, #find-btn, #type-btn, #details-btn) {
+body[data-consult] :is(#now-btn, #type-btn, #details-btn) {
   display: none;
 }
 
@@ -1314,6 +1314,17 @@ input[type='range']::-moz-range-thumb {
 .finds button {
   align-items: baseline;
   padding: 9px 10px;
+}
+/* … in a dictionary, by the word it stands under */
+.finds .of {
+  max-width: 50%;
+  color: var(--fg);
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#find-what .ring {
+  align-self: center;
 }
 .more {
   width: 100%;

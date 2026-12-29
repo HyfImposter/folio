@@ -204,7 +204,8 @@ export class UI {
     this.syncFinder();
     $('type-btn').hidden = !(m && m.text);
     nameIt($('now-btn'), this.reading ? 'Contents and notes' : 'All books');
-    nameIt($('find-btn'), this.reading ? 'Search in this book' : 'Search your books');
+    nameIt($('find-btn'), this.consulting ? 'Search in this dictionary' : this.reading ? 'Search in this book' : 'Search your books');
+    $('find-btn').disabled = !this.consulting && !this.app.metas.length;
   }
 
   setCount(n) {
