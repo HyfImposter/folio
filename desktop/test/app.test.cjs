@@ -73,7 +73,7 @@ test('books open from the file manager, and everything is there after a restart'
     const names = ['standard', 'gutenberg', 'idealism', 'perseus', 'greeklibrary', 'eulogikon'];
     const changed = [];
     for (const n of names) if ((await (await fetch(`/assets/catalogue/${n}.txt`)).text()).includes('\r')) changed.push(n);
-    const { rows } = await (await import('/js/catalogue.js')).search({ words: 'red house mystery', lib: 'standard' });
+    const { rows } = await (await import('/js/catalogue.js')).search({ text: 'red house mystery', lib: 'standard' });
     return { changed, key: rows[0].key };
   });
   assert.deepEqual(lists, { changed: [], key: 'a-a-milne_the-red-house-mystery' });

@@ -192,7 +192,9 @@ export class DictsUI {
       const last = lexicon.chosen;
       const rank = (x) => (last.includes(x.id) ? last.indexOf(x.id) : 99);
       const script = library.scriptOf(words);
-      const mine = (await library.usable()).filter((x) => x.scripts.includes(script) || (x.id === 'lsj' && script === 'Latin')).sort((a, b) => rank(a) - rank(b) || b.n - a.n).slice(0, ASKED);
+      // (many a dictionary in other letters knows its words in ours as well: logos, wulfs)
+      const own = (x) => x.scripts.includes(script);
+      const mine = (await library.usable()).filter((x) => own(x) || script === 'Latin').sort((a, b) => own(b) - own(a) || rank(a) - rank(b) || b.n - a.n).slice(0, ASKED);
       found = await lexicon.begins(mine, words, mine.length > 1 ? 6 : 12);
       if (!now()) return;
       // (none of yours has it, and none is called so: those that may)
